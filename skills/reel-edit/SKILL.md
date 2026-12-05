@@ -1,6 +1,6 @@
 ---
 name: reel-edit
-description: Edit short vertical videos (Instagram Reels, TikTok, YouTube Shorts) in a chosen, numbered house style. It asks the user (dialog) which video style, caption style, script style and reel idea to use from their reel library, then cuts the recording (pauses, retakes, speed, loudness), builds code-generated motion pages (grid-paper headline pages, real screenshots of tweets / Instagram posts / articles with highlighter sweeps, smooth blur-in motion, camera pushes, a face card that moves top / center / bottom / full screen, split or full-screen story layouts, word-timed captions), and delivers the reel either assembled in the Edits app via its MCP server or rendered locally with headless Chrome + ffmpeg. Use it whenever the user asks to edit, cut, make or plan a reel or short video, gives raw footage, a voiceover or a script, says "reel edit", "edit this video", "use style-04", "paper style", "split style", "story style", "smooth motion", "screenshot the tweet", or wants a new style saved.
+description: Edit short vertical videos (Instagram Reels, TikTok, YouTube Shorts) in a chosen, numbered house style. It asks the user (dialog) which video style, caption style, script style and reel idea to use from their reel library, then cuts the recording (pauses, retakes, speed, loudness), builds code-generated motion pages (grid-paper headline pages, real screenshots of tweets / Instagram posts / articles with highlighter sweeps, smooth blur-in motion, camera pushes, a face card that moves top / center / bottom / full screen, split or full-screen story layouts, word-timed captions), and delivers the reel either assembled in the Edits app via its MCP server or rendered locally with headless Chrome + ffmpeg. Use it whenever the user asks to edit, cut, make or plan a reel or short video, gives raw footage, a voiceover or a script, says "reel edit", "edit this video", "use style-04", "paper style", "split style", "story style", "storytime", "tale style", "smooth motion", "screenshot the tweet", or wants a new style saved.
 ---
 
 # reel-edit (claude-editing-style plugin)
@@ -11,7 +11,7 @@ own folder `./reels/<date>-<slug>/` (build.py, motion.html, screenshots, CREDITS
 
 ## One-line use
 `/editing-style:edit <video|none> [style] [captions] [script] [edits|local] [9:16|16:9|1:1] [notes]` — names or ids:
-styles **duet · ink · glow · folio · echo · skit · board · series** (style-01…08), captions **velvet · volt · silk · heritage · marker**
+styles **duet · ink · glow · folio · echo · skit · board · series · tale** (style-01…09), captions **velvet · volt · silk · heritage · marker**
 (cap-01…05), scripts **turn · twice · flash**. Ask only for what's missing. `template("folio")` and
 `assemble(..., captions="silk", aspect="16:9")` accept the names. 16:9 renders: `render.mjs --w 3840 --h 2160`.
 Music: Edits library downloads can fail (DownloadError 3) — use royalty-free tracks only for public videos, and if the
@@ -20,10 +20,11 @@ download fails tell the user to drop the bed in by hand (don't loop on retries).
 ## Fast path
 0. **Ask first, every time (AskUserQuestion dialog; never assume the last reel's answers).** Read `reel-library/`
    (video-styles/, caption-styles/, script-styles/, reel-ideas/, brand.md) and offer, in one dialog of up to 4 questions:
-   - **Video style**: the library's `video-styles/*.md` (built-ins style-01 … style-08, see `STYLES.md` + `styles/*.png`;
+   - **Video style**: the library's `video-styles/*.md` (built-ins style-01 … style-09, see `STYLES.md` + `styles/*.png`;
      style-06 Skit = a re-acted trending sound, no motion page: see "style-06 Skit"; style-07 Board = 16:9 with the
      footage in a moving card, local render: see "style-07 Board"; style-08 Series = educational "Part n of N"
-     series, face full screen + red series chip + step cards + cover frame: see "style-08 Series". **Series rule:** once a
+     series, face full screen + red series chip + step cards + cover frame: see "style-08 Series"; style-09 Tale = a storytime
+     vlog, voiceover over shuffled clips of you, arched titles over your head, cards popping in: see "style-09 Tale". **Series rule:** once a
      series has a style, every later part uses it without asking again: name it back and build).
    - **Caption style** + size: `caption-styles/*.md` (cap-01 … cap-05). Default = the video style's default.
    - **Script style** (if a script is needed): `script-styles/*.md` (e.g. moment→cost→turn→action, double tap, news).
@@ -281,6 +282,58 @@ the series in the feed, and every part ends on a cover frame the creator picks a
 **Gate (Series):** hook readable at frame 1 · series chip on every page but the cover · something new every 1.5 s · the
 running example appears in every step · roadmap + "PART n+1 →" at the end · cover = last 0.5 s and the PNG is saved ·
 captions check passed (no swallowed word) · −14 LUFS.
+
+## style-09 Tale: storytime vlog (a story over shuffled B-roll, titles drawn around your head)
+For a personal story told as a voiceover over everyday clips of yourself: a bug that broke your app, the night something
+went wrong, how you got a client. First run: "nobody could pay" (a founder story about a stale payment key, 57 s).
+The viewer stays for the reveal, so the reveal is the LAST line, and the closing title mirrors the hook so the loop lands.
+**Look**
+- Your clips full screen, **muted**, shuffled to match what you're saying: a straight cut every 2-3 s, **every cut changes
+  clip** (never the same clip twice in a row; repeats later are fine), no transitions, natural colour. Prefer shots where
+  you act the line (hands over the face on the problem, looking up while "thinking", a wide shot for the time jump).
+- The voiceover is its own clean recording on an audio track (1.0x unless the pace check says otherwise).
+- **Arched title over the head** (Gochi Hand, cream `#F3EFA0`, `tale.py arch`) on the hook and on the intro ("Hi, I'm …"),
+  and once more on the last line, mirroring the hook. It must hug the hair: measure the head in the Edits frame.
+- **Big stacked title** (butter `#EEF29B`, dark edge, `tale.py stack`) for the time jump ("THAT NIGHT", "3 DAYS LATER").
+- Captions: small white one-liners, 3-6 words, at y 0.65-0.70, no box, no word pop (Edits caption style "Simple").
+- Mid-story overlays, one per beat, all at the top of the frame (y 0.13-0.28), above the head and the captions:
+  a **UI card** for the problem moment (`tale.py card --spinner "Opening Payment Gateway…"`), a **red stamp** for the error
+  or the number (`tale.py stamp "401"`), a **two-row comparison card** for the reveal (`tale.py card --rows
+  "Server=new key ✓=ok|Website=old key ✗=no"`). A **brand card** (`tale.py card --brand logo.png …`) on a wide B-roll
+  shot while you say what your product is.
+- Everything pops in (0.85 → 1.04 → 1 over 0.22 s, `tale.py pop`). Never emojis.
+**Recipe (Edits)**
+1. **Voice.** Transcribe the recording, cut retakes (keep the cleaner take), dead air and drawn-out "ahh / hmm" sentence
+   ends: an RMS envelope (40 ms windows) finds the breaths and tails the pause finder misses; trim 0.1-0.3 s off a
+   sentence end that drags. Butt-join the pieces at 1.0x. Background noise: `processAudio` on the LIBRARY item
+   (highpass 80, isolation 100, normalize −16), then every piece `setSound {volumeDb 0, reduceNoise 0, enhanceVoice 30}`
+   (isolation already did the work; stacking reduceNoise on top makes the voice thin).
+2. **Footage.** Map each sentence to a clip that acts it, then build the main track with
+   `addMediaPanelItemsToTimeline` (sourceIn / sourceOut, appends in order), mute every clip. Check with `frameSheet` at
+   every cut's midpoint that each cut shows a different clip. Skip clips with someone else's copyrighted screen (TV, film).
+3. **Titles.** `captureFrame` the hook / intro / last-line frames → measure the head (centre x, top) on the 1440x2560
+   canvas → `tale.py arch` (apex = head top − 90 px, c 0.28-0.34 of the width, r ≈ 1.07 c, font 104-128) →
+   `tale.py check` on a raw frame → `addOverlay(png, start, .5, .5, 1)` → `trim` to the clip → `setTransformKeyframes`
+   with `tale.py pop --cx --cy` (the content centre the script prints). A new file name for every re-render.
+4. **Text behind you** (the stacked title): try `addStickerFromCutout` on the clip and look at it. Edits makes a STILL
+   mask from one frame (`cutoutMaskIsVideo: false`): on a moving shot or a plain wall it grabs chunks of background and
+   covers the letters. Then delete the cutout and set the title just above the hair instead (it still reads as
+   "behind" when the last line touches the hair). Mute the cutout's audio if you keep it.
+5. **Captions.** `generateCaptions {source:"importedAudio", language:"en", style:"Simple"}` → fix the brand / name
+   slips with `editCaption` → split every caption over 6 words with `splitCaption` at the word gaps (get exact word
+   times with `transcribeClip` on the voice LIBRARY item, map source → timeline through each piece's in-point and start;
+   after an `editCaption` the word timings re-align, so check the split landed: fix with `editCaption` on both halves) →
+   `setTextPosition {x .5, y .68}` on EVERY caption (it is per caption, not per track).
+6. **Music.** A soft instrumental under the story (a piano cover works; a vocal pop song fights the voice) at volume
+   0.10, fade in 0.3 / out 1.5, no ducking. 0.17 on a mastered pop track was "too much sound". To try another song, set
+   the old one to volume 0 instead of deleting it, so the version is kept.
+7. `frameSheet` across the reel → gate → `saveProject`. Export 2K High → `finish-export.sh` (−14 LUFS) when asked.
+**Watch out:** `frameSheet` draws hidden layers; `captureFrame` shows what the player shows. If captions "disappear",
+the caption layer is hidden: `setLayerVisibility {layer: <caption track index>, visible: true}`. Re-read `elements`
+before every change: the user may be editing the same timeline live.
+**Gate (Tale):** the hook title hugs the head at frame 1 · the story reads continuously and the reveal is the last line ·
+every cut changes clip, 2-3 s apart · no title or card over the face or the captions · captions 3-6 words, no swallowed
+word, names spelled right · the voice is clean (no hum, no breath tails) and the music sits well under it · −14 LUFS.
 
 ## reel_lib.py (scripts/)
 ```python

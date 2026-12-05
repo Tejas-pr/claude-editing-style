@@ -3,6 +3,25 @@
 New styles land here first. Update with `claude plugin marketplace update claude-editing-style` and
 `claude plugin update editing-style@claude-editing-style`, then run `/editing-style:update` in your project.
 
+## 1.6.0 — 2026-12-05
+- **New style: Tale (style-09, storytime vlog)** · `/editing-style:tale` — tell a personal story as a voiceover over
+  everyday clips of yourself. A straight cut every 2-3 s with a different clip each time, an arched handwritten title
+  that hugs your head on the hook, the intro and the last line (the ending mirrors the hook), a big stacked time-jump
+  title ("THAT NIGHT"), pop-in cards at the top of the frame for each beat (a UI card for the problem moment, a red
+  stamp for the error, a two-row comparison card for the reveal, a brand card), small one-line captions at 68 % height
+  and a soft piano bed. Built in the Edits app from PNG overlays, no motion page.
+- New `scripts/tale.py`: `arch` (text on an arc sized to your head), `stack`, `stamp`, `card` (`--rows`, `--spinner`,
+  `--brand`), `pop` (pop-in keyframes that keep a full-canvas PNG's content in place while it scales) and `check`
+  (composite an overlay on a frame before it goes into Edits).
+- Lessons: measure the head in the Edits frame, not the raw clip (Edits crops differently); `addStickerFromCutout` makes
+  a STILL mask, so on a moving shot or a plain wall it grabs background and covers the title (place the title above the
+  hair instead); clean the voice with `processAudio` isolation on the library item and then keep `reduceNoise` at 0;
+  caption position is per caption (`setTextPosition` each one); a hidden caption layer still shows in `frameSheet` but
+  not in the player (`captureFrame` is the honest check); a vocal pop song at 0.17 drowns a voiceover, a piano bed at
+  0.10 doesn't; mute an old song instead of deleting it so the version is kept.
+- Your own `/build` styles now start at **style-10**. If you already saved a style-09, `/editing-style:update` keeps yours
+  and copies Tale under the next free number (the names "tale" and "storytime" still work).
+
 ## 1.5.0 — 2026-11-18
 - **New style: Series (style-08, information-video-red)** · `/editing-style:series` — for educational "Part n of N"
   series. You full screen with one-word chest captions (keyword in red), a red series chip on every page

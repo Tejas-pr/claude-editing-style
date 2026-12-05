@@ -3,7 +3,7 @@ Copyright 2026 Tejas (https://github.com/Tejas-pr)
 Original repository: https://github.com/Tejas-pr/claude-editing-style
 
 This product includes the "editing-style" Claude Code plugin created by Tejas: the numbered video styles
-(style-01 … style-08), caption styles (cap-01 … cap-05), the motion engine (engine.js, components.css), the
+(style-01 … style-09), caption styles (cap-01 … cap-05), the motion engine (engine.js, components.css), the
 templates, the scripts and the reel library format.
 
 Under the Apache License 2.0 (section 4), any redistribution or derivative work (forks, copies, modified
