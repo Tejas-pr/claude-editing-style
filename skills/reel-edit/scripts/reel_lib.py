@@ -51,7 +51,7 @@ def title(t1, t2, tin, tout, acc=None):
     if acc: t1 = t1.replace(acc, f'<span class="acc">{acc}</span>', 1)
     return f'<header class="title" data-in="{tin:.2f}" data-out="{tout:.2f}"><span class="t1">{t1}</span><span class="t2">{t2}</span></header>'
 
-CAPTION_STYLES = ("serif-band", "anton-caps", "pop-serif", "classic")   # classic = paper v2 look (no caption css)   # approved caption styles (templates/captions/*.css); serif-band = house default
+CAPTION_STYLES = ("serif-band", "anton-caps", "pop-serif", "classic", "plain")   # classic = paper v2 look (no caption css)   # approved caption styles (templates/captions/*.css); serif-band = house default
 # edit styles -> template. the dialog asks which one at the start of every edit.
 # EDIT STYLES (numbered, like caption styles). the dialog asks which one at the start of every edit.
 # Catalogue with previews: skills/reel-edit/STYLES.md. id -> (template, default captions)
@@ -67,10 +67,13 @@ STYLES = {
                                              #   red series chip, step cards, blur pages, cover frame at the end. Helpers: scripts/info_red.py
   "style-09": (None, None),                  # TALE · Tale (storytime vlog): voiceover over shuffled muted clips, arched titles over the head,
                                              #   stacked time-jump title, pop-in cards. No motion page: PNG overlays from scripts/tale.py
+  # style-10 is kept for the next built-in (Dark explainer)
+  "style-11": ("tips.html", "plain"),        # TIPS · Tips (numbered tips, creator-tutorial look): black tip cards "1. Split screen",
+                                             #   B-roll on top + face below, big white short captions, tilted photos + camera shutter
 }
-STYLE_NAMES = {"duet": "style-01", "ink": "style-02", "glow": "style-03", "folio": "style-04", "echo": "style-05", "skit": "style-06", "board": "style-07", "series": "style-08", "info-red": "style-08", "information-video-red": "style-08", "tale": "style-09", "storytime": "style-09"}
-CAPTION_NAMES = {"velvet": "serif-band", "volt": "anton-caps", "silk": "pop-serif", "heritage": "classic"}   # marker = .sub lines
-EDIT_STYLES = {k: v[0] for k, v in STYLES.items()} | {n: STYLES[i][0] for n, i in STYLE_NAMES.items()} | {"split": "split.html", "paper": "paper.html", "story": "story.html"}
+STYLE_NAMES = {"duet": "style-01", "ink": "style-02", "glow": "style-03", "folio": "style-04", "echo": "style-05", "skit": "style-06", "board": "style-07", "series": "style-08", "info-red": "style-08", "information-video-red": "style-08", "tale": "style-09", "storytime": "style-09", "tips": "style-11"}
+CAPTION_NAMES = {"velvet": "serif-band", "volt": "anton-caps", "silk": "pop-serif", "heritage": "classic", "plain": "plain"}   # marker = .sub lines
+EDIT_STYLES = {k: v[0] for k, v in STYLES.items()} | {n: STYLES[i][0] for n, i in STYLE_NAMES.items()} | {"split": "split.html", "paper": "paper.html", "story": "story.html", "tips": "tips.html"}
 def template(style):
     if EDIT_STYLES[style] is None:
         tool = "scripts/tale.py (PNG overlays)" if STYLE_NAMES.get(style, style) == "style-09" else "scripts/skit_sync.py"

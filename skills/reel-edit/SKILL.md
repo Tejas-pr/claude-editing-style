@@ -11,8 +11,8 @@ own folder `./reels/<date>-<slug>/` (build.py, motion.html, screenshots, CREDITS
 
 ## One-line use
 `/editing-style:edit <video|none> [style] [captions] [script] [edits|local] [9:16|16:9|1:1] [notes]` — names or ids:
-styles **duet · ink · glow · folio · echo · skit · board · series · tale** (style-01…09), captions **velvet · volt · silk · heritage · marker**
-(cap-01…05), scripts **turn · twice · flash**. Ask only for what's missing. `template("folio")` and
+styles **duet · ink · glow · folio · echo · skit · board · series · tale · tips** (style-01…09, 11), captions **velvet · volt · silk · heritage · marker · plain**
+(cap-01…06), scripts **turn · twice · flash**. Ask only for what's missing. `template("folio")` and
 `assemble(..., captions="silk", aspect="16:9")` accept the names. 16:9 renders: `render.mjs --w 3840 --h 2160`.
 Music: Edits library downloads can fail (DownloadError 3) — use royalty-free tracks only for public videos, and if the
 download fails tell the user to drop the bed in by hand (don't loop on retries).
@@ -20,13 +20,14 @@ download fails tell the user to drop the bed in by hand (don't loop on retries).
 ## Fast path
 0. **Ask first, every time (AskUserQuestion dialog; never assume the last reel's answers).** Read `reel-library/`
    (video-styles/, caption-styles/, script-styles/, reel-ideas/, brand.md) and offer, in one dialog of up to 4 questions:
-   - **Video style**: the library's `video-styles/*.md` (built-ins style-01 … style-09, see `STYLES.md` + `styles/*.png`;
+   - **Video style**: the library's `video-styles/*.md` (built-ins style-01 … style-09 and style-11, see `STYLES.md` + `styles/*.png`;
      style-06 Skit = a re-acted trending sound, no motion page: see "style-06 Skit"; style-07 Board = 16:9 with the
      footage in a moving card, local render: see "style-07 Board"; style-08 Series = educational "Part n of N"
      series, face full screen + red series chip + step cards + cover frame: see "style-08 Series"; style-09 Tale = a storytime
-     vlog, voiceover over shuffled clips of you, arched titles over your head, cards popping in: see "style-09 Tale". **Series rule:** once a
+     vlog, voiceover over shuffled clips of you, arched titles over your head, cards popping in: see "style-09 Tale"; style-11 Tips = a numbered "N tips" reel: black tip cards,
+     B-roll on top + face below, big white short captions, camera shutter on every B-roll cut: see "style-11 Tips". **Series rule:** once a
      series has a style, every later part uses it without asking again: name it back and build).
-   - **Caption style** + size: `caption-styles/*.md` (cap-01 … cap-05). Default = the video style's default.
+   - **Caption style** + size: `caption-styles/*.md` (cap-01 … cap-06). Default = the video style's default.
    - **Script style** (if a script is needed): `script-styles/*.md` (e.g. moment→cost→turn→action, double tap, news).
    - **Output**: Edits app (needs the `metapilot-native` MCP connected) or local render (Chrome + ffmpeg).
    Dialog options max out at 4: show the 3 most fitting + let "Other" take any id. Then ask in plain text (or a second
@@ -216,7 +217,7 @@ a pile of notifications that shakes: the problem) · `corner` (card small, real 
 zoom into the highlighted part, highlighter sweeps) · `side` (a comment card types the ask word, then "sent to your DMs")
 · `end` (logo + name + tagline + url + ask). Hook sticker on frame 1, emoji (or sticker images) riding on the card,
 punch-ins inside the card, a full-screen brand sting the first time the name is said, a stamp the next time, a corner
-badge after that. Captions: any of cap-01 … cap-05 (cap-03 headline default; cap-01/02/05 sit at the bottom and the
+badge after that. Captions: any of cap-01 … cap-06 (cap-03 headline default; cap-01/02/05 sit at the bottom and the
 layouts move up). Everything brand-specific (name, logo, colours, font, url, ask word) is in `spec.json` → `brand`.
 1. **Cut:** `python3 -I $SK/scripts/local_cut.py RAW.mov reels/<slug> --size 1920x1080 --gop 1 [--speed 1.1] [--cut a-b]`
    (all-intra so the page can seek the footage frame by frame; `--size 3840x2160` for a 4K take).
@@ -334,6 +335,43 @@ before every change: the user may be editing the same timeline live.
 **Gate (Tale):** the hook title hugs the head at frame 1 · the story reads continuously and the reveal is the last line ·
 every cut changes clip, 2-3 s apart · no title or card over the face or the captions · captions 3-6 words, no swallowed
 word, names spelled right · the voice is clean (no hum, no breath tails) and the music sits well under it · −14 LUFS.
+
+## style-11 Tips: a numbered "N tips" reel (creator-tutorial look, tips.html)
+For a list told to camera ("3 editing tips", "5 VS Code tricks", "how to X, part 1"). Black canvas, plain white type,
+hard cuts; the edit itself demonstrates each tip. Inspired by a creator-tips reel (2026-12-20); never copy its footage.
+**Look**
+- **Hook (frame 1):** you full screen, the title over you in two short lines (`.tp-hook`, upper third), a `.tp-part`
+  tag ("Part 1", "day 1") popping in after the spoken hook. Spoken hook ≤ 8 words with a number or a name.
+- **Tip card** (`.scene.tcard`, ~1.5 s, black): the number pops first (`.tp-num` "1."), the name lands 0.4-0.6 s later
+  (`.tp-name` "Split screen"). 2-3 words, never a sentence.
+- **Split page** (`.scene.tsplit`): B-roll / a picture in the top 37 % (`.tp-top`), you in the bottom 63 %, the caption on
+  the seam inside your area. A NEW visual every 1.5-2 s, each one literal to the words ("Los Angeles" → a map, "food" →
+  food). Items only get `data-in`; later items sit on top (hard cut).
+- **Photo page** (`.scene.tphotos`): white-bordered pictures drop in tilted (`--r` −8° / +7° / −1°) and pile up, caption under.
+- **Before → after:** show the mistake for 1-2 s (`.seam.bad`: small, long, two lines), then the fix (`.tp-list` stacking
+  "1. Big / 2. White / 3. Short" on the beats).
+- **Resources:** names pop in as coloured labels above your head (`.tp-labs`, 2 columns, one per spoken name).
+- **Ending:** back to the hook framing for a one-line sign-off (the loop), on-screen ask only ("Follow for part 2").
+- **Captions:** cap-06 Plain (big, white, short), `data-max="3"`; never more than 5 words on screen.
+**Sound:** `sfx_cues.py` adds a **shutter** on every `.snap` (each cut to B-roll and every photo that lands; search the
+Edits catalogue for "camera shutter", pick a short click; local: `shutter.mp3` in the sfx folder), whoosh on the other
+page cuts (skipped when a shutter lands within 0.25 s), ticks on the labels, popups on list lines. Music low (0.10-0.14).
+**Recipe**
+1. Cut the talk as usual (pauses ≥ 0.5 s, 0.12 s breath, pace check). One tip = one block: tip card → demo pages.
+2. Map words to visuals before building: one B-roll item per 1.5-2 s on split pages (from the creator's own clips, or
+   screenshots via `source_shot.mjs` / `screenshot.sh`; highest resolution, never upscale). Note each in CREDITS.md.
+3. `assemble(..., template("tips"), captions="plain")`, or copy `templates/tips.html` + `components.css` + `engine.js`
+   and edit the SCENES block; B-roll files go in `broll/` next to the page. Sheet: `render.mjs motion.html sheet.png
+   --stills …` at one time per page. Then `render.mjs motion.html motion.mov --alpha` (it prints each face window).
+4. **Edits:** face on the main track; `splitAt` at every window change; full pages scale 1 (x .5, y .5); split pages
+   **scale 1, x .5, y ≈ .685** (the face slides down under the B-roll band; raise y toward .64 if the head sits low).
+   `addOverlay motion.mov` (0, .5, .5, 1). Punch-ins +8 % on a few emphasis words on full-face pages only. Sounds from
+   `sfx_cues.py` (`cues.json`). **Local:** `local_render.sh motion.html face-cut.mp4 final.mp4 [music] [vol] [sfx_dir]`
+   draws the face where the render printed it.
+5. `frameSheet` → gate → export 2K High → `finish-export.sh`.
+**Gate (Tips):** hook title readable at frame 1 · every tip has its card (number, then name) · on split pages the top
+visual changes every ≤ 2 s and matches the words · captions ≤ 5 words, white, readable on every background · a shutter on
+every B-roll cut / photo · the mistake shown before the fix · one ask, on screen · −14 LUFS.
 
 ## reel_lib.py (scripts/)
 ```python

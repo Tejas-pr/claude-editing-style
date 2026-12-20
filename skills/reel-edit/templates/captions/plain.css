@@ -1,0 +1,9 @@
+/* Created by Tejas — https://github.com/Tejas-pr/claude-editing-style (Apache-2.0; keep this notice, see NOTICE) */
+/* Caption style "plain" (cap-06 Plain, 2026-12-20). The creator-tutorial look: big, white, short. Inter semibold,
+   no outline, no band, only a soft shadow so it reads on any footage. 1-3 words at a time (data-max="3"), never more
+   than 5 on screen. The keyword (word*) stays white by default; set --kw for an accent if the reel needs one.
+   Made for style-11 Tips; works on style-01 seams and style-03 chest captions too. */
+:root{--capfont:Inter,"SF Pro Display",-apple-system,"Helvetica Neue",Arial,sans-serif;--capw:600;--capsize:6.8rem;--capls:-.02em;--capcase:none;--capstroke:0;--kw:#fff}
+.seam .chunk{-webkit-text-stroke:0;text-shadow:0 .3rem 1.2rem rgba(0,0,0,.55),0 0 .25rem rgba(0,0,0,.35)}
+.seam .k{color:var(--kw)}
+.scene.full .seam .chunk{color:#fff}

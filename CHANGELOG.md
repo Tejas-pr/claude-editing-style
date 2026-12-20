@@ -3,6 +3,24 @@
 New styles land here first. Update with `claude plugin marketplace update claude-editing-style` and
 `claude plugin update editing-style@claude-editing-style`, then run `/editing-style:update` in your project.
 
+## 1.7.0 — 2026-12-20
+- **New style: Tips (style-11)** · `/editing-style:tips` — a numbered "N tips" / how-to reel told to camera, in the
+  creator-tutorial look: black canvas, plain white type, hard cuts. Hook title over your face on frame 1 + a `Part n`
+  tag; a black card per tip (the number pops first, the name lands after: "1." → "1. Split screen"); split pages with
+  B-roll on top (a new visual every 1.5-2 s) and you below; white-bordered photos that drop in tilted and pile up;
+  numbered lists that stack ("1. Big / 2. White / 3. Short"); coloured resource labels above your head; "before → after"
+  caption demo. New `templates/tips.html`.
+- **New caption style: Plain (cap-06)** — big, white, short: Inter semibold, no outline, soft shadow, 1-3 words at a time
+  (`templates/captions/plain.css`, `captions="plain"`).
+- **Camera shutter cue:** `sfx_cues.py` role `shutter` on every `.snap` element (a cut to B-roll, a photo that lands);
+  the page-cut whoosh is skipped when a shutter lands within 0.25 s. Local renders mix `shutter.*` from your sfx folder.
+- Engine: `data-exit="hard"` (hard cut with no hit sound), `.seam[data-len]` (characters before a caption chunk closes),
+  and `render.mjs --face` / `local_render.sh` now draw the face in every page's creator window (style-01 split pages and
+  style-11 render locally too), seeking only the pages on screen.
+- Your own `/build` styles now start at **style-12** (captions at **cap-07**); **style-10 is kept** for the next built-in
+  (a dark mini-documentary explainer). If you already saved a style-11, `/editing-style:update` keeps yours and copies
+  Tips under the next free number (the name "tips" still works).
+
 ## 1.6.0 — 2026-12-05
 - **New style: Tale (style-09, storytime vlog)** · `/editing-style:tale` — tell a personal story as a voiceover over
   everyday clips of yourself. A straight cut every 2-3 s with a different clip each time, an arched handwritten title

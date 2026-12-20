@@ -13,6 +13,8 @@ Roles (what triggers them on the page)              Edits catalogue sound (searc
   typing     typed text (.type data-t data-dur)      "Typing (fast) 2"       id 1804165963804581   typing.*          0.35
   highlight  highlighter sweeps (mark, .hlbox)        "Notification (pop-up)" id 1488519876118528   highlight.*       0.5
   hit        a count-up landing / data-exit="cut"    "Pop"                   id 1946614579464123   hit.*             0.45
+  shutter    a cut to B-roll or a photo that pops in  search "camera shutter" (pick a short click) shutter.*      0.55
+             (class "snap" on the img / video / photo card; style-11 Tips)
 In Edits: addSoundEffect {effect: id} → move to the cue time → setVolume (typing: trim to its duration).
 Pages that compute their own cues (style-07 Board, scripts/board_build.py) embed them as
 <script type="application/json" id="sfx-cues">[[t, role, dur], ...]</script>; those are added to the list.
@@ -27,8 +29,9 @@ ROLES = {
   "typing":    ("Typing (fast) 2", "1804165963804581", .35),
   "highlight": ("Notification (pop-up)", "1488519876118528", .5),
   "hit":       ("Pop", "1946614579464123", .45),
+  "shutter":   ("Camera shutter", "search: camera shutter", .55),
 }
-TICK = {"pill", "tagline", "datepill", "bubble", "chip", "badge", "srcline-pill", "note"}
+TICK = {"pill", "tagline", "datepill", "bubble", "chip", "badge", "srcline-pill", "note", "tp-lab"}
 CARD = {"card", "shotcard", "phonecard", "qcard", "polaroid", "stat", "quote", "news", "code", "ui", "shot", "bars", "big",
         "phone", "person", "profile", "notif", "searchbar", "meter", "roll", "col", "row", "wide"}
 
@@ -50,6 +53,7 @@ class P(html.parser.HTMLParser):
             d = float(a.get("data-dur", 0)) or .6; s.cues.append((float(a["data-t"]), "typing", max(.4, d)))
         if ("hlbox" in cls or tag == "mark") and "data-t" in a: s.cues.append((float(a["data-t"]), "highlight", 0))
         if "count" in cls and "data-t" in a: s.cues.append((float(a["data-t"]) + float(a.get("data-dur", 1.5)), "hit", 0))
+        if "snap" in cls and "data-in" in a: s.cues.append((float(a["data-in"]), "shutter", 0)); return
         if "data-in" in a and tag not in ("video", "section"):
             anim, t = a.get("data-anim", "fade"), float(a["data-in"])
             if anim == "none" or anim == "fade": return
@@ -58,7 +62,8 @@ class P(html.parser.HTMLParser):
 
 def cues(page):
     p = P(); p.feed(open(page, encoding="utf-8").read())
-    out = [(round(t - .15, 3), "whoosh", 0) for t in sorted(set(p.scene_ins)) if t > .05] + p.cues
+    snaps = [t for t, r, _ in p.cues if r == "shutter"]   # a page that opens on a shutter needs no whoosh too
+    out = [(round(t - .15, 3), "whoosh", 0) for t in sorted(set(p.scene_ins)) if t > .05 and not any(abs(t - x) < .25 for x in snaps)] + p.cues
     out.sort(); merged = []
     for t, r, d in out:
         if merged and merged[-1][1] == r and t - merged[-1][0] < .12: continue

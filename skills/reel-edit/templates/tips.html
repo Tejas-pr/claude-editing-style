@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Created by Tejas — https://github.com/Tejas-pr/claude-editing-style (Apache-2.0; keep this notice, see NOTICE) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="components.css">
+<!--
+  reel-edit "tips" template v1 (2026-12-20). style-11 Tips: a numbered "N tips" reel (creator-tutorial look).
+  Black canvas, plain white type, hard cuts. Render with --alpha: the face shows through every .hole (Edits main track).
+  Page modes:
+    .scene.face     creator full screen (hook title + part tag on page 1, sign-off on the last page), plain captions
+    .scene.tcard    black tip card: the number pops first ("1."), the tip name lands ~0.5 s later ("1. Split screen")
+    .scene.tsplit   B-roll / image on top (37%), creator at the bottom (63%), 1-3 word caption on the seam
+    .scene.tphotos  black page, white-bordered photos drop in tilted and pile up, a camera shutter on each (.snap)
+  Extras on any page: .tp-list (numbered lines that stack: "1. Big / 2. White / 3. Short"),
+                      .tp-labs (coloured resource labels that pop in a 2-column grid above the head),
+                      .seam.bad (the "before" example: small, long, two-line captions).
+  .snap on a B-roll item or photo = camera shutter cue (sfx_cues.py role "shutter").
+  Hard cuts everywhere: data-exit="hard" (no blur dissolve, no hit sound), data-drift="0".
+  Use reel_lib.assemble(..., template("tips"), captions="plain"). Edit only the TITLES and SCENES blocks. Times = timeline s.
+-->
+<style>
+:root{--tp-font:Inter,"SF Pro Display",-apple-system,"Helvetica Neue",Arial,sans-serif;--tp-lab:#f7a440;
+  /* cap-06 Plain by default (another caption preset passed to assemble() overrides this) */
+  --capfont:var(--tp-font);--capw:600;--capsize:6.8rem;--capls:-.02em;--capcase:none;--capstroke:0;--kw:#fff}
+.seam .chunk{-webkit-text-stroke:0;text-shadow:0 .3rem 1.2rem rgba(0,0,0,.55),0 0 .25rem rgba(0,0,0,.35)}
+.paper{--bg:#000;--grid:transparent;background-image:none}
+/* full-face pages: captions a little under the middle (chest), hook title in the upper third */
+.scene.face .seam{top:107rem}
+.tp-hook{position:absolute;left:8rem;right:8rem;top:36rem;text-align:center;color:#fff;font:600 6.6rem/1.14 var(--tp-font);
+  letter-spacing:-.02em;text-shadow:0 .3rem 1.4rem rgba(0,0,0,.55);z-index:6}
+.tp-part{position:absolute;left:0;right:0;top:111rem;text-align:center;color:#fff;font:600 5.4rem/1 var(--tp-font);
+  text-shadow:0 .3rem 1.4rem rgba(0,0,0,.55);z-index:6}
+/* tip card */
+.scene.tcard{background:#000}
+.tp-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font:700 7rem/1 var(--tp-font);letter-spacing:-.02em;white-space:nowrap}
+.tp-line span{display:inline-block}
+/* split: B-roll on top, creator at the bottom, caption on the seam (inside the face area) */
+.scene.tsplit .tp-top{position:absolute;left:0;right:0;top:0;height:71rem;overflow:hidden;background:#000}
+.tp-top > img,.tp-top > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene.tsplit .creator{left:0;right:0;top:71rem;bottom:0;border-radius:0;box-shadow:none}
+.scene.tsplit .seam{top:73rem}
+/* photos page */
+.scene.tphotos{background:#000}
+.tp-photo{position:absolute;width:44rem;height:58rem;left:calc(50% - 22rem);top:56rem;background:#fff;padding:1.4rem;
+  border-radius:.6rem;box-shadow:0 1.6rem 4rem rgba(0,0,0,.6);rotate:var(--r,0deg);translate:var(--x,0) var(--y,0)}
+.tp-photo img,.tp-photo video{width:100%;height:100%;object-fit:cover;display:block}
+.scene.tphotos .seam{top:124rem}
+/* numbered list that stacks line by line */
+.tp-list{position:absolute;left:0;right:0;top:34rem;display:flex;flex-direction:column;align-items:center;gap:1.6rem;z-index:6}
+.tp-list > div{color:#fff;font:600 6.8rem/1 var(--tp-font);letter-spacing:-.02em;text-shadow:0 .3rem 1.4rem rgba(0,0,0,.55)}
+/* resource labels (sites, tools) */
+.tp-labs{position:absolute;left:10rem;right:10rem;top:22rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem 4rem;z-index:6}
+.tp-lab{color:var(--tp-lab);font:600 5rem/1 var(--tp-font);text-align:center;text-shadow:0 .3rem 1.2rem rgba(0,0,0,.35)}
+/* the "before" example: long, small, two-line captions (show it for 1-2 s, then the fix) */
+.seam.bad .chunk{white-space:normal;max-width:74rem;text-align:center;font-size:4.4rem;line-height:1.18;font-weight:600}
+/* per-reel CSS goes here (reel_lib.assemble injects it) */
+</style>
+</head>
+<body>
+<div class="paper"></div>
+
+<!-- ============================ TITLES ============================ -->
+<!-- ============================ END TITLES ============================ -->
+
+<!-- ============================ SCENES (edit only this part) ============================ -->
+
+<!-- A. hook: creator full screen, the title readable on frame 1, the part tag lands after the spoken hook -->
+<section class="scene face" data-in="0" data-out="2.8">
+  <div class="creator" style="inset:0;border-radius:0;box-shadow:none"><div class="hole"></div></div>
+  <div class="tp-hook">How to edit like<br>a 1M+ creator</div>
+  <div class="tp-part" data-in="2.2" data-anim="pop">Part 1</div>
+</section>
+
+<!-- B. tip card: number first, then the name -->
+<section class="scene tcard" data-in="2.8" data-out="4.4" data-exit="hard" data-drift="0">
+  <div class="tp-line"><span class="tp-num" data-in="2.8" data-anim="pop">1.</span> <span class="tp-name" data-in="3.3" data-anim="rise">Split screen</span></div>
+</section>
+
+<!-- C. split: a new visual on top every 1.5-2 s (each .snap = shutter), short captions on the seam -->
+<section class="scene tsplit" data-in="4.4" data-out="10.4">
+  <div class="tp-top">
+    <img class="snap" data-in="4.4" data-anim="none" src="broll/01.jpg">
+    <img class="snap" data-in="6.2" data-anim="none" src="broll/02.jpg">
+    <video class="snap" data-in="8.0" data-anim="none" data-src="broll/03.mp4" data-from="0"></video>
+  </div>
+  <div class="creator"><div class="hole"></div></div>
+  <div class="seam" data-max="3" data-words="4.45 instead|4.7 of|4.85 just|5.0 showing|5.4 yourself|6.2 add|6.35 a|6.5 visual|6.8 on|6.95 top|7.2 for|7.35 better|7.6 storytelling"></div>
+</section>
+
+<!-- D. before / after captions: small long lines, then the rule as a stacking list -->
+<section class="scene face" data-in="10.4" data-out="13.6">
+  <div class="creator" style="inset:0;border-radius:0;box-shadow:none"><div class="hole"></div></div>
+  <div class="seam bad" data-max="12" data-len="80" data-end="11.9" data-words="10.45 Long|10.65 and|10.75 small|10.95 captions|11.3 can|11.45 make|11.6 your|11.7 video|11.8 boring."></div>
+  <div class="tp-list">
+    <div data-in="12.2" data-anim="pop">1. Big</div>
+    <div data-in="12.6" data-anim="pop">2. White</div>
+    <div data-in="13.0" data-anim="pop">3. Short</div>
+  </div>
+</section>
+
+<!-- E. photos: white-bordered pictures drop in tilted, one shutter each -->
+<section class="scene tphotos" data-in="13.6" data-out="16.4" data-exit="hard" data-drift="0">
+  <div class="tp-photo snap" data-in="13.7" data-anim="drop" style="--r:-8deg;--x:-22rem;--y:2rem"><img src="broll/04.jpg"></div>
+  <div class="tp-photo snap" data-in="14.4" data-anim="drop" style="--r:7deg;--x:22rem;--y:3rem"><img src="broll/05.jpg"></div>
+  <div class="tp-photo snap" data-in="15.1" data-anim="drop" style="--r:-1deg;--x:0;--y:-2rem"><img src="broll/06.jpg"></div>
+  <div class="seam" data-max="3" data-words="13.7 or|13.85 add|14.0 images|14.5 like|14.7 this|15.1 add|15.25 a|15.4 camera|15.7 sound"></div>
+</section>
+
+<!-- F. resources + sign-off: labels pop in above the head, the last line echoes the hook shot -->
+<section class="scene face" data-in="16.4" data-out="20">
+  <div class="creator" style="inset:0;border-radius:0;box-shadow:none"><div class="hole"></div></div>
+  <div class="tp-labs">
+    <div class="tp-lab" data-in="16.6" data-anim="pop">Site one</div><div class="tp-lab" data-in="17.1" data-anim="pop">Site two</div>
+    <div class="tp-lab" data-in="17.6" data-anim="pop">Site three</div><div class="tp-lab" data-in="18.1" data-anim="pop">Site four</div>
+  </div>
+  <div class="seam" data-max="3" data-words="16.5 download|16.9 sound|17.2 effects|17.6 from|17.8 sites|18.1 like|18.3 these."></div>
+</section>
+
+<!-- ============================ END SCENES ============================ -->
+<script src="engine.js"></script>
+</body>
+</html>

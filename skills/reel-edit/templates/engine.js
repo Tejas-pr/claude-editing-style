@@ -6,12 +6,14 @@
    What it animates:
      .scene[data-in][data-out] ......... a page (hard cut in, hard cut out). Modes: .split (panel + creator card),
                                          .face (creator full screen), .full (panel only, voiceover reels)
+       [data-exit="hard"] hard cut out with no sound cue (style-11 Tips); data-exit="cut" = hard cut + a hit sound
        [data-zoom="t1,t2"] [data-zoom-amt=".07"]  punch-in on the panel (+7% per beat, 0.3 s ease, holds to the cut)
      .title[data-in][data-out] ......... top headline, lives OUTSIDE scenes so it can persist across pages
        .acc ............................ accent word (serif italic, underline draws on)
      [data-in] [data-anim=pop|rise|fade|slide|drop|none] [data-dur] [data-out] ... element entry
      .seam[data-words="t word|t word*"] . short captions (1-2 words at a time); word* = keyword (accent colour)
-                                         [data-max=2] words per chunk, [data-end] when the last chunk leaves
+                                         [data-max=2] words per chunk, [data-len=13] characters before a chunk closes,
+                                         [data-end] when the last chunk leaves
      .cap[data-cin][data-cout] > .ln > .w[data-t] ... big caption stack (keyword lines .ln.kw ghost in, then pop)
      .l1/.l2[data-words] ............... paper-style two-line headline (legacy, still supported)
      mark[data-t] ...................... highlighter sweep
@@ -56,11 +58,11 @@ document.querySelectorAll('.l1[data-words],.l2[data-words]').forEach(el => { el.
 
 // seam captions -> chunks of 1-2 words. Keywords always get their own chunk.
 document.querySelectorAll('.seam[data-words]').forEach(el => {
-  const W = parse(el.dataset.words), max = +(el.dataset.max || 2), chunks = []; let cur = [];
+  const W = parse(el.dataset.words), max = +(el.dataset.max || 2), maxLen = +(el.dataset.len || 13), chunks = []; let cur = [];
   const flush = () => { if (cur.length) chunks.push(cur); cur = []; };
   W.forEach(x => { if (x.k) { flush(); cur.push(x); flush(); return; }
     cur.push(x); const len = cur.reduce((a, b) => a + b.w.length + 1, 0);
-    if (/[.,!?:;]$/.test(x.w) || cur.length >= max || len >= 13) flush(); });
+    if (/[.,!?:;]$/.test(x.w) || cur.length >= max || len >= maxLen) flush(); });
   flush(); el.innerHTML = '';
   chunks.forEach((c, i) => { const d = document.createElement('div'); d.className = 'chunk'; d.dataset.t = c[0].t;
     const last = c[c.length - 1].t, nxt = i + 1 < chunks.length ? chunks[i + 1][0].t : (+el.dataset.end || last + 0.9);
@@ -79,7 +81,8 @@ const under = document.querySelector('video.under');
 // LOCAL RENDER (no Edits): <div class="facecard" data-src="face-cut.mp4" data-focus="52% 30%" …> draws the timeline-aligned
 // face video inside the card (object-fit cover, data-focus = where the face is), so an opaque render is the finished video.
 const faceSrc = q.get('face') || null;
-document.querySelectorAll('.facecard').forEach(f => { const src = f.dataset.src || faceSrc; if (!src) return; const h = f.querySelector('.hole'); if (!h) return;
+// --face also fills the creator window of every page (.scene .creator: style-01 split, style-11 Tips), so they render locally too.
+document.querySelectorAll('.facecard, .scene .creator').forEach(f => { const src = f.dataset.src || faceSrc; if (!src) return; const h = f.querySelector('.hole'); if (!h) return;
   const v = document.createElement('video'); v.className = 'facevid'; v.muted = true; v.playsInline = true; v.src = src;
   v.style.cssText = `width:100%;height:100%;object-fit:cover;object-position:${f.dataset.focus || '50% 30%'};display:block;border-radius:inherit`; h.appendChild(v); });
 const faceVids = [...document.querySelectorAll('video.facevid')];
@@ -118,13 +121,14 @@ window.__seek = async T => { const waits = []; let holes = [], fades = [];
     if (cur) el.className = `${base} pos-${cur.pos} ${cur.shape}`;
     const e = cur && cur.pos === 'full' ? 1 : io3(a); el.style.visibility = a > 0 ? 'visible' : 'hidden'; el.style.opacity = e.toFixed(3);
     if (a > 0) el.querySelectorAll('.hole').forEach(h => { holes.push(h); fades.push(e); }); });
-  faceVids.forEach(v => { if (Math.abs(v.currentTime - T) > .001) { waits.push(new Promise(r => { v.addEventListener('seeked', r, { once: true }); setTimeout(r, 3000); })); v.currentTime = T; } });
+  faceVids.forEach(v => { const sc = v.closest('.scene'); if (sc && !(T >= +sc.dataset.in - .05 && T < +sc.dataset.out + .35)) return;   // only pages on screen seek
+    if (Math.abs(v.currentTime - T) > .001) { waits.push(new Promise(r => { v.addEventListener('seeked', r, { once: true }); setTimeout(r, 3000); })); v.currentTime = T; } });
   if (under && Math.abs(under.currentTime - T) > .001) { waits.push(new Promise(r => { under.addEventListener('seeked', r, { once: true }); setTimeout(r, 3000); })); under.currentTime = T; }
   titles.forEach(ti => { const on = T >= +ti.dataset.in && T < +ti.dataset.out; ti.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
     const p = +ti.dataset.in <= 0 ? 1 : clamp((T - +ti.dataset.in) / .35); ti.style.opacity = clamp(p * 1.8); ti.style.transform = `translateY(${(1 - out3(p)) * -2}rem)`;
     ti.querySelectorAll('.acc').forEach(a => a.style.setProperty('--u', +ti.dataset.in <= 0 ? 1 : out3(clamp((T - +ti.dataset.in - .25) / .45)).toFixed(3))); });
   for (const s of scenes) { const tin = +s.dataset.in, tout = +s.dataset.out, creator = !!s.querySelector('.hole'),
-      soft = !creator && s.dataset.exit !== 'cut' && tout < window.__duration, on = T >= tin && T < tout + (soft ? EXIT : 0);
+      soft = !creator && s.dataset.exit !== 'cut' && s.dataset.exit !== 'hard' && tout < window.__duration, on = T >= tin && T < tout + (soft ? EXIT : 0);
     s.style.visibility = on ? 'visible' : 'hidden';
     if (!on) { s.querySelectorAll('.cap,.seam .chunk,.sub .line').forEach(c => c.style.visibility = 'hidden'); continue; }
     s.querySelectorAll('[data-in]').forEach(el => anim(el, Math.min(T, tout - .001)));
