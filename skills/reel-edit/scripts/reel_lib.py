@@ -70,13 +70,14 @@ STYLES = {
   # style-10 is kept for the next built-in (Dark explainer)
   "style-11": ("tips.html", "plain"),        # TIPS · Tips (numbered tips, creator-tutorial look): black tip cards "1. Split screen",
                                              #   B-roll on top + face below, big white short captions, tilted photos + camera shutter
+  "style-12": (None, None),                  # Green (green-screen world): templates/green/scene.html + scene.js, built by scripts/green.py
 }
-STYLE_NAMES = {"duet": "style-01", "ink": "style-02", "glow": "style-03", "folio": "style-04", "echo": "style-05", "skit": "style-06", "board": "style-07", "series": "style-08", "info-red": "style-08", "information-video-red": "style-08", "tale": "style-09", "storytime": "style-09", "tips": "style-11"}
+STYLE_NAMES = {"duet": "style-01", "ink": "style-02", "glow": "style-03", "folio": "style-04", "echo": "style-05", "skit": "style-06", "board": "style-07", "series": "style-08", "info-red": "style-08", "information-video-red": "style-08", "tale": "style-09", "storytime": "style-09", "tips": "style-11", "green": "style-12", "greenscreen": "style-12"}
 CAPTION_NAMES = {"velvet": "serif-band", "volt": "anton-caps", "silk": "pop-serif", "heritage": "classic", "plain": "plain"}   # marker = .sub lines
 EDIT_STYLES = {k: v[0] for k, v in STYLES.items()} | {n: STYLES[i][0] for n, i in STYLE_NAMES.items()} | {"split": "split.html", "paper": "paper.html", "story": "story.html", "tips": "tips.html"}
 def template(style):
     if EDIT_STYLES[style] is None:
-        tool = "scripts/tale.py (PNG overlays)" if STYLE_NAMES.get(style, style) == "style-09" else "scripts/skit_sync.py"
+        tool = {"style-09": "scripts/tale.py (PNG overlays)", "style-12": "scripts/green.py"}.get(STYLE_NAMES.get(style, style), "scripts/skit_sync.py")
         raise ValueError(f"{style} has no motion template: build it with {tool}")
     if EDIT_STYLES[style] == "board169.html": raise ValueError(f"{style} (Board) is not built with assemble(): write a spec.json and run scripts/board_build.py")
     return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates", EDIT_STYLES[style])

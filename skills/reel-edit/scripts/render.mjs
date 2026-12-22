@@ -10,6 +10,7 @@
 //   node render.mjs page.html sheet.png --stills 0.5,3,6,9 [--alpha]   one contact sheet (cheap check; alpha shows as magenta)
 //   ... --stills ... --under face-cut.mp4   check sheet with the face under the transparent pages (style-03)
 //   node render.mjs page.html out.mp4 --face face-cut.mp4   LOCAL render: the face video drawn inside every .facecard
+//   ... --alpha --prores   ProRes 4444 instead (exact alpha, big files); --layer NAME   passed to the page (style-12 Green)
 // It prints every change of creator window (one line per page that moves the .hole), for the Edits transforms.
 //
 // The page must define window.__duration (seconds) and window.__seek(t). The template does this.
@@ -32,7 +33,7 @@ if (!existsSync(CHROME)) { console.error('Chrome not found; set CHROME=/path/to/
 const prof = mkdtempSync(join(tmpdir(), 'render-chrome-'));
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`,
   '--hide-scrollbars', '--mute-audio', '--no-first-run', '--no-default-browser-check',
-  '--force-device-scale-factor=1', '--force-color-profile=srgb', `--window-size=${W},${H}`, 'about:blank'],
+  '--force-device-scale-factor=1', '--force-color-profile=srgb', '--allow-file-access-from-files', `--window-size=${W},${H}`, 'about:blank'],
   { stdio: ['ignore', 'ignore', 'pipe'] });
 const cleanup = () => { try { chrome.kill('SIGKILL'); } catch {} try { rmSync(prof, { recursive: true, force: true }); } catch {} };
 process.on('exit', cleanup);
@@ -57,7 +58,7 @@ const { sessionId: S } = await send('Target.attachToTarget', { targetId, flatten
 await send('Page.enable', {}, S);
 if (ALPHA && !stills) await send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } }, S);
 await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false }, S);
-const url = pathToFileURL(resolve(page)).href + `?render=1&w=${W}&h=${H}` + (opt('theme', '') ? `&theme=${opt('theme')}` : '') + (ALPHA ? '&alpha=1' : '') + (opt('under', '') ? `&under=${encodeURIComponent(opt('under'))}` : '') + (opt('face', '') ? `&face=${encodeURIComponent(opt('face'))}` : '');
+const url = pathToFileURL(resolve(page)).href + `?render=1&w=${W}&h=${H}` + (opt('theme', '') ? `&theme=${opt('theme')}` : '') + (ALPHA ? '&alpha=1' : '') + (opt('layer', '') ? `&layer=${opt('layer')}` : '') + (opt('under', '') ? `&under=${encodeURIComponent(opt('under'))}` : '') + (opt('face', '') ? `&face=${encodeURIComponent(opt('face'))}` : '');
 const loaded = once('Page.loadEventFired');
 await send('Page.navigate', { url }, S);
 await loaded;
@@ -75,7 +76,8 @@ const ffArgs = stills
   ? ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '25', '-i', '-',
      '-vf', tile, '-frames:v', '1', out]
   : ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-     ...(ALPHA ? ['-c:v', 'hevc_videotoolbox', '-alpha_quality', '0.9', '-q:v', '70', '-tag:v', 'hvc1', '-pix_fmt', 'bgra']
+     ...(ALPHA && args.includes('--prores') ? ['-c:v', 'prores_ks', '-profile:v', '4444', '-alpha_bits', '16', '-vendor', 'apl0', '-pix_fmt', 'yuva444p10le']
+         : ALPHA ? ['-c:v', 'hevc_videotoolbox', '-alpha_quality', '0.9', '-q:v', '70', '-tag:v', 'hvc1', '-pix_fmt', 'bgra']
                : ['-c:v', 'libx264', '-preset', 'slow', '-crf', CRF, '-pix_fmt', 'yuv420p']), '-movflags', '+faststart', out];
 const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
 const ffDone = new Promise(ok => ff.on('close', ok));

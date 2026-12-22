@@ -32,7 +32,7 @@ styles**, **caption styles** and **script styles** for Reels / Shorts / TikTok, 
    * **Video style idea** — the editing style to learn (layout, motion, where your face sits)
 
    It studies each link frame by frame in the browser (it never downloads anyone's video), turns it into concrete
-   rules, renders a test, and **saves it as a numbered card** (`style-12`, `cap-07`, `script-04`, `idea-01` …) in
+   rules, renders a test, and **saves it as a numbered card** (`style-13`, `cap-07`, `script-04`, `idea-01` …) in
    `./reel-library/`. Nothing is overwritten; your library grows.
 2. **You edit** (`/editing-style:edit my-recording.mov`): Claude opens a dialog — *which video style? which caption
    style? which script style? Edits app or local render?* — then cuts your pauses, speeds you up, builds the motion
@@ -53,9 +53,10 @@ styles**, **caption styles** and **script styles** for Reels / Shorts / TikTok, 
 | **style-08** | **Series** · information-video-red | educational "Part n of N" series: you full screen, red series chip on every page, colour step cards, blur pages, roadmap dots, open loop into the next part, **cover frame as the last 0.5 s** + cover PNG | ![](skills/reel-edit/styles/style-08.png) |
 | **style-09** | **Tale** · storytime vlog | tell a story over everyday clips of you: a different clip on every cut, an arched handwritten title hugging your head, a big stacked time-jump title, cards that pop in (the error, the reveal, your brand), small one-line captions, a soft piano bed | ![](skills/reel-edit/styles/style-09.png) |
 | **style-11** | **Tips** · numbered tips | a "3 tips" / how-to reel told to camera: black tip cards ("1." then "1. Split screen"), B-roll on top + you below, big white short captions, tilted photos that pile up, a **camera shutter on every B-roll cut** | ![](skills/reel-edit/styles/style-11.png) |
+| **style-12** | **Green** · green-screen world | a green-screen take becomes one connected scene: your own reels play on the green, a prompt box types what happens next, the green **tears away** and a new world opens from your hand; optional name sticker and armor | ![](skills/reel-edit/styles/style-12.png) |
 
 Each style has its own command: **`/editing-style:duet`**, **`/editing-style:ink`**, **`/editing-style:glow`**,
-**`/editing-style:folio`**, **`/editing-style:echo`**, **`/editing-style:skit`**, **`/editing-style:board`**, **`/editing-style:series`**, **`/editing-style:tale`**, **`/editing-style:tips`** (followed by your video path) — or pick in the `/editing-style:edit` dialog.
+**`/editing-style:folio`**, **`/editing-style:echo`**, **`/editing-style:skit`**, **`/editing-style:board`**, **`/editing-style:series`**, **`/editing-style:tale`**, **`/editing-style:tips`**, **`/editing-style:green`** (followed by your video path) — or pick in the `/editing-style:edit` dialog.
 
 Caption styles: **Velvet** (`cap-01`, serif on a dark band) · **Volt** (`cap-02`, bold outlined caps) · **Silk**
 (`cap-03`, Poppins + serif-italic keyword) · **Heritage** (`cap-04`, classic bold italic) · **Marker** (`cap-05`,
@@ -166,7 +167,7 @@ and an honest **SHIP / FIX FIRST / RE-RECORD** verdict.
 | `/editing-style:library` | list every saved style, caption, script and idea with previews |
 | `/editing-style:edit <video> [style] [captions] [script] [edits\|local] [notes]` | one-line edit; only missing choices are asked |
 | `/editing-style:update` | pull new built-in styles into your library (after updating the plugin) |
-| `/editing-style:duet` · `:ink` · `:glow` · `:folio` · `:echo` · `:skit` · `:board` · `:series` · `:tale` · `:tips` `<video>` | the same edit with that style already chosen |
+| `/editing-style:duet` · `:ink` · `:glow` · `:folio` · `:echo` · `:skit` · `:board` · `:series` · `:tale` · `:tips` · `:green` `<video>` | the same edit with that style already chosen |
 | `/editing-style:reel-edit` | the skill itself (also loads automatically when you ask Claude to edit a reel) |
 
 (If no other plugin uses the same names, Claude Code also accepts the short forms like `/build` and `/edit`.)
@@ -235,7 +236,7 @@ library and **your own cards are never touched**. Want to add a style to the plu
 reel-library/
   INDEX.md                 one line per card; the edit dialog reads this
   brand.md                 handle, accent colour, default ask, SFX/music folders
-  video-styles/  style-01 … style-09 + style-11 (built-in; style-10 kept for the next one), style-12+ (yours, from /build) + preview PNGs
+  video-styles/  style-01 … style-09, style-11, style-12 (built-in; style-10 kept for the next one), style-13+ (yours, from /build) + preview PNGs
   caption-styles/ cap-01 … cap-06, cap-07+ (+ .css when it's a new look)
   script-styles/  script-01 … script-03, script-04+
   reel-ideas/     idea-01+ (link, what to copy, what not to copy, why it works)

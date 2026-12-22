@@ -11,6 +11,8 @@ needs a sound and `local_render.sh` mixes these files in automatically. Any audi
 | `typing.mp3` | typed text (commands, search bars) | keyboard typing loop (≥ 3 s, trimmed per cue) | 0.35 |
 | `highlight.mp3` | highlighter sweeps on screenshots and quotes | light ding / notification | 0.5 |
 | `hit.mp3` | a count-up landing, a hard cut on the payoff | punchy pop | 0.45 |
+| `rip.mp3` | the green tearing away (style-12 Green) | ripping paper (0.5–1 s) | 0.6 |
+| `clank.mp3` | an armor plate landing (style-12 Green) | short metal hit | 0.5 |
 
 Missing files are skipped (the cue list tells you which). **Use only sounds you have the rights to**: your own
 recordings, or CC0 / royalty-free packs (for example the CC0 filter on Freesound, or Pixabay's sound effects; check

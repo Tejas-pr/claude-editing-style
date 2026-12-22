@@ -1,10 +1,10 @@
-# Style catalogue: Duet · Ink · Glow · Folio · Echo · Skit · Board · Series · Tale · Tips
+# Style catalogue: Duet · Ink · Glow · Folio · Echo · Skit · Board · Series · Tale · Tips · Green
 
 Every style has a number AND a name; both work everywhere (`template("folio")`, `/editing-style:folio`).
 
 At the start of EVERY edit, `/editing-style:edit` (or the reel-edit skill) asks the user in the AskUserQuestion dialog:
-**1. edit style** (style-01 … style-11; style-10 is kept for the next built-in) · **2. caption style** + size · **3. face cam or voiceover** · **4. topic / sources to
-screenshot** · **5. target length**. Never assume last reel's answers. Show the preview PNGs below if they want to see them. Users add their own styles as style-12, style-13 … with `/editing-style:build` (stored in `reel-library/`).
+**1. edit style** (style-01 … style-12; style-10 is kept for the next built-in) · **2. caption style** + size · **3. face cam or voiceover** · **4. topic / sources to
+screenshot** · **5. target length**. Never assume last reel's answers. Show the preview PNGs below if they want to see them. Users add their own styles as style-13, style-14 … with `/editing-style:build` (stored in `reel-library/`).
 `reel_lib.STYLES[id]` → (template, default captions); `template("style-04")` gives the template path.
 
 | id | name | template | default captions | face | best for | preview |
@@ -19,6 +19,7 @@ screenshot** · **5. target length**. Never assume last reel's answers. Show the
 | **style-08** | **Series** · information-video-red | `story.html` + `templates/info-red/` (`scripts/info_red.py`) | `pop-serif` one-word chest captions, keyword red italic | full screen the whole time (blur pages use `face-cut.mp4`) | **educational SERIES** ("Part n of N"): red series chip on every page, colour step cards (letter-by-letter acronyms, numbered steps tied to one running example), blur pages for the big lines, roadmap dots, open loop into the next part, **cover page = last 0.5 s** + cover PNG | `styles/style-08.png` |
 | **style-09** | **Tale** · storytime vlog | none (`scripts/tale.py` PNG overlays) | Edits "Simple": small white one-liners, 3-6 words, y 0.68 | your B-roll full screen, muted, a different clip on every cut (2-3 s) | personal stories told as a voiceover (a bug, a launch night, a client): arched cream title hugging your head on the hook / intro / last line, big stacked time-jump title, UI card + red stamp + comparison card mid-story, brand card, soft piano bed | `styles/style-09.png` |
 | **style-11** | **Tips** · numbered tips | `tips.html` | `plain` (cap-06: big, white, short, 1-3 words) | full screen on talking pages; bottom 63 % under a B-roll band on split pages | "N tips" / how-to reels told to camera: black tip cards (number first, then the name), B-roll or a picture on top that changes every 1.5-2 s, tilted white-bordered photos that pile up, stacking numbered lists, coloured resource labels, **a camera shutter on every B-roll cut and photo** | `styles/style-11.png` |
+| **style-12** | **Green** · green-screen world | `templates/green/scene.html` + `scene.js` (`scripts/green.py`) | built in: Poppins caps, black outline, spoken word yellow | keyed, full screen, in front of everything the whole time | any take on a green screen (first: "Can Claude edit this?", 2026-12-22): your own reels playing on the green, title on a white label, prompt box that types what happens next, the green tears away, a new world opens from the raised hand, optional name sticker and armor. One scene, every change on its word | `styles/style-12.png` |
 
 ## Caption styles (ask together with the edit style)
 | id | name | where it shows | size default (smaller · bigger) |
@@ -50,6 +51,7 @@ screenshot** · **5. target length**. Never assume last reel's answers. Show the
 - **style-08**: `from info_red import Reel` → `R = Reel(HERE, W, series, part, parts, speech_end)`; pages with `R.scene("story"|"card ink"|"card cream"|"card", a, b, body)`, `R.blur()`, `R.S()` chest captions, `R.STK()` stickers, `R.STEP()` step cards, `R.road()`, `R.next_part()`, `R.cover()` then `R.build()`. Shared CSS / stickers / cover: `templates/info-red/`. Runnable example: `scripts/info_red_example.py`. Full recipe: SKILL.md "style-08 Series".
 - **style-09**: no motion page. Clean the voice (`processAudio` isolation) → map sentences to clips → muted main track, a different clip on every cut → `tale.py arch / stack / stamp / card` PNGs (full canvas, `addOverlay … .5 .5 1`) + `tale.py pop` keyframes → Edits "Simple" captions split to 3-6 words at y 0.68 → soft instrumental at 0.10. Full recipe: SKILL.md "style-09 Tale".
 - **style-11**: `tips.html` pages `.scene.face` (hook `.tp-hook` + `.tp-part`, sign-off), `.scene.tcard` (`.tp-line` > `.tp-num` + `.tp-name`), `.scene.tsplit` (`.tp-top` > img / video items with `data-in`, later ones on top; `.creator > .hole` = bottom 63 %), `.scene.tphotos` (`.tp-photo` with `--r` / `--x` / `--y`); extras `.tp-list`, `.tp-labs > .tp-lab`, `.seam.bad` (`data-len="80"`). `.snap` = shutter cue. Hard cuts: `data-exit="hard" data-drift="0"`. Edits transform for split pages: scale 1, x .5, y ≈ .685 (render prints the hole). Full recipe: SKILL.md "style-11 Tips".
+- **style-12** (Green, 2026-12-22): `green.py key RAW D` (cut, chroma key, face track, hand mask) → `green.py wall D clips…` → edit `D/scene.js` → `green.py stills` → `green.py layers D` (bg.mp4 + mid.mov + front.mov for Edits) or `green.py final D out.mp4` (local). `green.py cues D` lists the sounds, `green.py demo D` tests the install. Full recipe: SKILL.md "style-12 Green".
 
 ## Edits recipe for the moving face card (style-04/05), verified
 1. Render `motion.mov --alpha`; it prints every face-window change `time {x,y,w,h}` (null = hidden).

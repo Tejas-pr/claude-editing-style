@@ -11,7 +11,7 @@ own folder `./reels/<date>-<slug>/` (build.py, motion.html, screenshots, CREDITS
 
 ## One-line use
 `/editing-style:edit <video|none> [style] [captions] [script] [edits|local] [9:16|16:9|1:1] [notes]` — names or ids:
-styles **duet · ink · glow · folio · echo · skit · board · series · tale · tips** (style-01…09, 11), captions **velvet · volt · silk · heritage · marker · plain**
+styles **duet · ink · glow · folio · echo · skit · board · series · tale · tips · green** (style-01…09, 11, 12), captions **velvet · volt · silk · heritage · marker · plain**
 (cap-01…06), scripts **turn · twice · flash**. Ask only for what's missing. `template("folio")` and
 `assemble(..., captions="silk", aspect="16:9")` accept the names. 16:9 renders: `render.mjs --w 3840 --h 2160`.
 Music: Edits library downloads can fail (DownloadError 3) — use royalty-free tracks only for public videos, and if the
@@ -20,12 +20,13 @@ download fails tell the user to drop the bed in by hand (don't loop on retries).
 ## Fast path
 0. **Ask first, every time (AskUserQuestion dialog; never assume the last reel's answers).** Read `reel-library/`
    (video-styles/, caption-styles/, script-styles/, reel-ideas/, brand.md) and offer, in one dialog of up to 4 questions:
-   - **Video style**: the library's `video-styles/*.md` (built-ins style-01 … style-09 and style-11, see `STYLES.md` + `styles/*.png`;
+   - **Video style**: the library's `video-styles/*.md` (built-ins style-01 … style-09, style-11 and style-12, see `STYLES.md` + `styles/*.png`;
      style-06 Skit = a re-acted trending sound, no motion page: see "style-06 Skit"; style-07 Board = 16:9 with the
      footage in a moving card, local render: see "style-07 Board"; style-08 Series = educational "Part n of N"
      series, face full screen + red series chip + step cards + cover frame: see "style-08 Series"; style-09 Tale = a storytime
      vlog, voiceover over shuffled clips of you, arched titles over your head, cards popping in: see "style-09 Tale"; style-11 Tips = a numbered "N tips" reel: black tip cards,
-     B-roll on top + face below, big white short captions, camera shutter on every B-roll cut: see "style-11 Tips". **Series rule:** once a
+     B-roll on top + face below, big white short captions, camera shutter on every B-roll cut: see "style-11 Tips"; style-12 Green = a green-screen take that
+     becomes one connected scene (wall of your reels, prompt box, tear, new world): see "style-12 Green". **Series rule:** once a
      series has a style, every later part uses it without asking again: name it back and build).
    - **Caption style** + size: `caption-styles/*.md` (cap-01 … cap-06). Default = the video style's default.
    - **Script style** (if a script is needed): `script-styles/*.md` (e.g. moment→cost→turn→action, double tap, news).
@@ -372,6 +373,43 @@ page cuts (skipped when a shutter lands within 0.25 s), ticks on the labels, pop
 **Gate (Tips):** hook title readable at frame 1 · every tip has its card (number, then name) · on split pages the top
 visual changes every ≤ 2 s and matches the words · captions ≤ 5 words, white, readable on every background · a shutter on
 every B-roll cut / photo · the mistake shown before the fix · one ask, on screen · −14 LUFS.
+
+## style-12 Green: a green-screen take becomes one connected scene (templates/green/, scripts/green.py)
+For a talking clip on a green screen. Not slides: ONE world that keeps changing, and **every change happens on the word (or
+the hand move) that asks for it**. First: the "Can Claude edit this?" sample.
+**The beats** (each is one block in `scene.js`; delete what the take doesn't need)
+- **Wall** (0 s): the green is full of your own reels / screenshots playing on tilted cards. Fast scroll on a word (`kicks`),
+  everything freezes on the key word (`pause`). Own clips only; never other people's videos.
+- **Title**: one line on a white paper label ABOVE the head, readable on frame 1. Leaves when the prompt box arrives.
+- **Name sticker** (`sticker`): sticks to the shirt, follows the chest, hands pass in front of it.
+- **Prompt box** (`prompt`): what is typed is what happens next. Typing ends right before the change it asks for.
+- **Outline + tear** (`outline`, `tear`): white cut-out line, then the green rips into strips and the editor checkerboard shows.
+- **World** (`world`): opens from the raised hand (`from`). Default = a drawn sea at sunset (WebGL, no stock, no AI image);
+  or your own photo / frames. `night` turns it to night with an aurora. The light on the person changes with it.
+- **Outfit** (`outfit`, optional): drawn armor lands plate by plate with sparks, the core lights up on the last word.
+- **Captions**: Poppins 800 caps, black outline, the word being said in yellow, on the upper chest. Built in; no cap-NN needed.
+**Recipe** (`G="python3 -I $SK/scripts/green.py"`, `D` = the reel's work folder)
+1. Words first: transcribe (Edits `generateCaptions` / whisper), pick start / end / speed. Write a beat list: word → change.
+2. `$G key RAW D --start 1.5 --speed 1.15` → `cut.mov`, `person/`, `skin/`, `anchor.js`. **Look at `D/keys.jpg`**: no green
+   edge, no holes (`--sim` up = more green removed, `--blend` = softer edge), yellow = face and hands only. Word times are now
+   (raw − start) ÷ speed. Face tracking = Apple Vision; elsewhere, or if it finds no face: `--face x,y,w,h`.
+3. `$G wall D clip1.mp4 cover1.png …` (6 or more, mix clips and pictures; log them in CREDITS.md).
+4. Edit `D/scene.js` (times in seconds of `cut.mov`), then `$G stills D sheet.png 0,1.5,3,…`, one time per beat. Fix, repeat.
+5. **Edits:** `$G layers D` → `addMedia bg.mp4` (main track), `addOverlay mid.mov`, `addOverlay front.mov`, all at 0 s, x .5,
+   y .5, scale 1. The voice is inside `mid.mov` (`setSound`: gain, reduceNoise 35, enhanceVoice 40). Sounds: `$G cues D`
+   lists every moment (typing, popup, rip, whoosh, metal hits); music ducked at 0.16. Export 2K High → `finish-export.sh`.
+   **Local:** `$G final D out.mp4 --music bed.mp3 --sfx SFX_DIR` → `finish-export.sh`.
+   Sound files for the local path: whoosh, popup, tick, typing, hit + `rip` and `clank` (missing ones are named and skipped).
+6. No recording yet? `$G demo D` runs a drawn figure through every step (checks the install in about a minute).
+**Recording:** flat green, no folds, 1-1.5 m behind you, lit evenly; no green clothes; hands inside the frame; back camera,
+4K 30, HDR off. Never use Instagram's Green Screen effect: it bakes the background in.
+**Lessons:** Edits has no chroma key: key first, import ProRes 4444 (HEVC alpha saves solid as 254, so the background ghosts
+through the face) · draw the wall in one piece until the tear, or seams show · a tall head covers a title below 17 % of the
+height: keep it on the label above · Edits caches media by path: a re-render needs a new file name · a shirt close to the skin
+colour gives a mixed mask: skip the outfit, or change the shirt.
+**Gate (Green):** title readable at frame 1 and not covered by the head · every change lands on its word (≤ 0.1 s) · clean hair
+edge, no green spill · hands pass in FRONT of the sticker / outfit · the light on the person matches the world · no beat without
+a reason · all wall clips are yours · one ask · −14 LUFS.
 
 ## reel_lib.py (scripts/)
 ```python

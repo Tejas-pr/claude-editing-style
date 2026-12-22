@@ -18,7 +18,7 @@ Starting input (may be empty): $ARGUMENTS
      framing, rhythm (something new every N s), story structure, the ask at the end, and the numbers (likes, sends).
    - **A description:** turn it into concrete rules (fonts, sizes in rem on a 108rem-wide frame, colours, positions,
      timings).
-3. Save each as a numbered card (next free number; video styles start at style-12 because style-10 is kept for the next
+3. Save each as a numbered card (next free number; video styles start at style-13 because style-10 is kept for the next
    built-in, captions at cap-07; never overwrite or delete existing cards):
    - `reel-library/reel-ideas/idea-NN.md` (link, what to copy, what not to copy, why it works)
    - `reel-library/caption-styles/cap-NN.md` (+ `cap-NN.css` built on `templates/captions/*.css` when it's a new look)

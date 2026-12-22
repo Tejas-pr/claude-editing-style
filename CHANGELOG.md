@@ -3,6 +3,23 @@
 New styles land here first. Update with `claude plugin marketplace update claude-editing-style` and
 `claude plugin update editing-style@claude-editing-style`, then run `/editing-style:update` in your project.
 
+## 1.8.0 — 2026-12-22
+- **New style: Green (style-12)** · `/editing-style:green` — a green-screen take becomes one connected scene instead of
+  slides. Your own reels and screenshots play on the green behind you, the title sits on a white label above your head, a
+  name sticker follows your shirt (hands pass in front of it), a prompt box types what happens next, the green rips into
+  strips, and a new world opens from your raised hand: a drawn sea at sunset (WebGL, no stock footage) or your own photo.
+  Optional: night with an aurora, and drawn armor that lands plate by plate. The light on you changes with the scene.
+- New `scripts/green.py`: `key` (cut, finds the green by itself, chroma key + spill removal, face tracking, a mask of face and
+  hands learned from the take), `wall`, `stills`, `cues`, `layers` (background + two alpha layers for the Edits app), `final`
+  (local render with music and sounds) and `demo` (a drawn figure through every step, no recording needed). The whole edit is
+  one settings file: `templates/green/scene.js`. No Python packages.
+- Face tracking uses Apple Vision (macOS, needs the Xcode command line tools); on Linux pass `--face x,y,w,h`.
+- `render.mjs`: `--prores` (with `--alpha`: ProRes 4444, exact alpha for overlays on top of video) and `--layer`.
+- Lessons: Edits has no chroma key, so key first and import ProRes 4444 (HEVC alpha saves solid as 254 and the background
+  ghosts through); keep the title above the head; draw the wall in one piece until it tears, or seams show.
+- Your own `/build` styles now start at **style-13**. If you already saved a style-12, `/editing-style:update` keeps yours and
+  copies Green under the next free number (the name "green" still works).
+
 ## 1.7.0 — 2026-12-20
 - **New style: Tips (style-11)** · `/editing-style:tips` — a numbered "N tips" / how-to reel told to camera, in the
   creator-tutorial look: black canvas, plain white type, hard cuts. Hook title over your face on frame 1 + a `Part n`
