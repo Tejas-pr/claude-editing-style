@@ -29,7 +29,7 @@ screenshot** · **5. target length**. Never assume last reel's answers. Show the
 | cap-03 | **Silk** (`pop-serif`) | paper headline Poppins + Instrument Serif italic (style-04/05); one-word chest captions (style-03) | headline 12rem / chest 8.4rem |
 | cap-04 | **Heritage** (`classic`) | paper headline Inter + Playfair bold italic (style-02) | 9.2rem |
 | cap-05 | `.sub` subtitle line | under the media, Poppins 600, keyword in a yellow box (style-05, or mixed into style-04) | 5rem |
-| cap-06 | **Plain** (`plain`) | big white Inter semibold, no outline, soft shadow, 1-3 words (style-09; works as a seam / chest caption anywhere) | 6.8rem (5.9 · 7.7) |
+| cap-06 | **Plain** (`plain`) | big white Inter semibold, no outline, soft shadow, 1-3 words (style-11; works as a seam / chest caption anywhere) | 6.8rem (5.9 · 7.7) |
 
 ## How each style is built (all share `engine.js` + `components.css`; smooth motion is on for every page without a creator window)
 - **style-01**: `.scene.split` (panel + `.creator > .hole`), `.scene.face`, `.title` per section, `.seam data-words`. Edits:

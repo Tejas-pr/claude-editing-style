@@ -16,14 +16,26 @@
 A Claude Code plugin by **[Tejas](https://github.com/Tejas-pr)** that gives Claude a library of numbered **video
 styles**, **caption styles** and **script styles** for Reels / Shorts / TikTok, lets you **train it on reels you like**
 (`/build`), and edits your recording in the style you pick: assembled in the **Edits app** (via its MCP server) or
-**rendered locally** with headless Chrome + ffmpeg.
+**rendered locally** with headless Chrome + ffmpeg. It also makes **launch videos** for an app or website from its screenshots.
 
 > **Origin:** created by Tejas — https://github.com/Tejas-pr/claude-editing-style · Apache-2.0.
 > Copies and forks must keep the [NOTICE](NOTICE) file and this attribution.
 
 ---
 
-## What it does
+## The skills
+
+| skill | what it makes | you give it | format | needs |
+|---|---|---|---|---|
+| **[reel-edit](skills/reel-edit/SKILL.md)** · `/editing-style:edit` | an edited reel in one of the 11 styles below | a recording, a voiceover or just an idea | vertical, or 16:9 | Edits app, or Chrome + ffmpeg |
+| **[launch-video-01](skills/launch-video-01/SKILL.md)** · `/editing-style:launch-video-01` | a launch video: one point of light travels through every feature of your app and becomes your logo | your app or website (Claude takes the screenshots) | 16:9, about 40 s | the [cinetic](https://github.com/Leonxlnx/cinetic) plugin + ffmpeg |
+
+Both load on their own when you ask for that kind of video. All the other commands belong to `reel-edit`.
+
+<p align="center"><a href="skills/launch-video-01/SKILL.md"><img src="skills/launch-video-01/preview.png" width="100%" alt="launch-video-01: 16 frames of the first launch film, made for the Saifuu app"></a></p>
+<p align="center">16 frames from the first <b>launch-video-01</b> film, made for the Saifuu app</p>
+
+## What reel-edit does
 
 1. **You build a library** (`/editing-style:build`): Claude asks you 4 questions, each with a free-text input box:
    * **Reel idea** — a reel to learn from (paste a link) or the idea you want to make
@@ -39,7 +51,7 @@ styles**, **caption styles** and **script styles** for Reels / Shorts / TikTok, 
    pages, takes real screenshots of the tweets / posts / articles you cite, and delivers the reel with an honest
    **SHIP / FIX FIRST / RE-RECORD** verdict.
 
-## Built-in styles
+## Built-in styles (reel-edit)
 
 | id | style | look | preview |
 |---|---|---|---|
@@ -57,10 +69,6 @@ styles**, **caption styles** and **script styles** for Reels / Shorts / TikTok, 
 
 Each style has its own command: **`/editing-style:duet`**, **`/editing-style:ink`**, **`/editing-style:glow`**,
 **`/editing-style:folio`**, **`/editing-style:echo`**, **`/editing-style:skit`**, **`/editing-style:board`**, **`/editing-style:series`**, **`/editing-style:tale`**, **`/editing-style:tips`**, **`/editing-style:green`** (followed by your video path) — or pick in the `/editing-style:edit` dialog.
-
-**Launch videos (16:9)** have their own skill: **`/editing-style:launch-video-01`** makes a film for your app or website
-from real screenshots. One point of light travels through every feature and ends as your logo. No recording needed. It uses the
-[cinetic](https://github.com/Leonxlnx/cinetic) plugin ([preview](skills/launch-video-01/preview.png), [skill](skills/launch-video-01/SKILL.md)).
 
 Caption styles: **Velvet** (`cap-01`, serif on a dark band) · **Volt** (`cap-02`, bold outlined caps) · **Silk**
 (`cap-03`, Poppins + serif-italic keyword) · **Heritage** (`cap-04`, classic bold italic) · **Marker** (`cap-05`,
@@ -140,7 +148,14 @@ Use sounds you have the rights to (your own, or CC0 / royalty-free packs). Edits
 **8. Optional: a speech model for local word timing** — download a whisper.cpp model (e.g. `ggml-small.en.bin`) and
 `export WHISPER_MODEL=/path/to/ggml-small.en.bin` in your shell profile.
 
-That's it. Now: `/editing-style:edit my-video.mov folio silk`.
+**9. Launch videos only: add the cinetic plugin** (MIT, by Leonxlnx; it brings the Remotion kit that `launch-video-01` builds on)
+
+```
+/plugin marketplace add Leonxlnx/cinetic
+/plugin install cinetic@cinetic
+```
+
+That's it. Now: `/editing-style:edit my-video.mov folio silk`, or `/editing-style:launch-video-01 my app`.
 
 ---
 
@@ -157,6 +172,7 @@ That's it. Now: `/editing-style:edit my-video.mov folio silk`.
 /editing-style:edit take3.mov duet volt turn edits                # in the Edits app, Turn script
 /editing-style:edit none folio silk 16:9 "explain my repo"        # no recording: a text + screenshot video
 /editing-style:folio take3.mov                                    # shortcut: style already chosen
+/editing-style:launch-video-01 "my budget app"                    # a launch video, no recording needed
 ```
 
 Leave anything out and Claude asks for just that part in a dialog. When it's done you get the finished video's path
@@ -173,7 +189,7 @@ and an honest **SHIP / FIX FIRST / RE-RECORD** verdict.
 | `/editing-style:update` | pull new built-in styles into your library (after updating the plugin) |
 | `/editing-style:duet` · `:ink` · `:glow` · `:folio` · `:echo` · `:skit` · `:board` · `:series` · `:tale` · `:tips` · `:green` `<video>` | the same edit with that style already chosen |
 | `/editing-style:launch-video-01 <app or website>` | a 16:9 launch video made from its screenshots, one point of light from start to logo |
-| `/editing-style:reel-edit` | the skill itself (also loads automatically when you ask Claude to edit a reel) |
+| `/editing-style:reel-edit` | the editing skill itself (also loads automatically when you ask Claude to edit a reel) |
 
 (If no other plugin uses the same names, Claude Code also accepts the short forms like `/build` and `/edit`.)
 
@@ -254,10 +270,14 @@ videos, audio, renders, scripts and libraries out if you work inside a clone.
 ## How it works (for contributors)
 
 * `skills/reel-edit/templates/` — `engine.js` (frame-exact seek engine: `window.__seek(t)`), `components.css`, page
-  templates `split.html`, `paper.html`, `story.html`, caption presets in `captions/`.
+  templates `split.html`, `paper.html`, `story.html`, `board169.html`, `tips.html`, `green/`, `info-red/`, caption presets
+  in `captions/`.
 * `skills/reel-edit/scripts/` — `render.mjs` (drives headless Chrome over CDP, pipes frames to ffmpeg; `--alpha` HEVC
   overlay, `--stills` check sheets, `--face` local face), `reel_lib.py` (build helpers, `STYLES`, `assemble()`),
   `source_shot.mjs`, `local_cut.py`, `local_render.sh`, `cut_plan.py` (Edits cuts), `finish-export.sh` (loudness).
+  Style builders: `skit_sync.py` (Skit), `board_build.py` (Board), `info_red.py` (Series), `tale.py` (Tale), `green.py` (Green).
+* `skills/launch-video-01/` — `SKILL.md` (steps, look, checks) and `example/` (the source of the first film; its screenshots,
+  music and sounds are not included).
 * Worked example: [docs/EXAMPLE-style-04.md](docs/EXAMPLE-style-04.md). 
 
 ## License and attribution
