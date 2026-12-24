@@ -31,6 +31,7 @@ styles**, **caption styles** and **script styles** for Reels / Shorts / TikTok, 
 | **[launch-video-01](skills/launch-video-01/SKILL.md)** · `/editing-style:launch-video-01` | a launch video: one point of light travels through every feature of your app and becomes your logo | your app or website (Claude takes the screenshots) | 16:9, about 40 s | the [cinetic](https://github.com/Leonxlnx/cinetic) plugin + ffmpeg |
 | **[launch-video-02](skills/launch-video-02/SKILL.md)** · `/editing-style:launch-video-02` | **Moments**: bright flat colours, an everyday situation in two lines, then your app answers it, three times, on hard music | your app or website | 16:9, about 45 s | cinetic + ffmpeg |
 | **[launch-video-03](skills/launch-video-03/SKILL.md)** · `/editing-style:launch-video-03` | **One press**: your main button as a glossy 3D object, charts, count-ups, light trails and a flight through a wall of photos, on drums | your app or website, and 25-30 free photos | 16:9, about 26 s | cinetic + ffmpeg |
+| **[launch-video-04](skills/launch-video-04/SKILL.md)** · `/editing-style:launch-video-04` | **Written down**: a voice tells how people always did it, with old objects and archive film, then your app arrives on the big hit of a film score, with real people and real screens | your app or website; free pictures, old films and stock clips; your voice or a computer-made one | 16:9, about 43 s | cinetic + ffmpeg + Python |
 
 They load on their own when you ask for that kind of video. All the other commands belong to `reel-edit`.
 
@@ -39,6 +40,9 @@ They load on their own when you ask for that kind of video. All the other comman
 
 <p align="center"><a href="skills/launch-video-02/SKILL.md"><img src="skills/launch-video-02/preview.png" width="49%" alt="launch-video-02 Moments: 16 frames, flat pink, blue and gold grounds with the Saifuu app"></a> <a href="skills/launch-video-03/SKILL.md"><img src="skills/launch-video-03/preview.png" width="49%" alt="launch-video-03 One press: 16 frames, a blue 3D button, charts and a wall of photos"></a></p>
 <p align="center"><b>launch-video-02</b> (left) and <b>launch-video-03</b> (right), same app, other styles</p>
+
+<p align="center"><a href="skills/launch-video-04/SKILL.md"><img src="skills/launch-video-04/preview.png" width="100%" alt="launch-video-04 Written down: 16 frames, old notes and coins, a clay tablet, archive film, then the Saifuu app and people with phones"></a></p>
+<p align="center"><b>launch-video-04</b>, a story with a voice-over</p>
 
 ## What reel-edit does
 
@@ -153,7 +157,7 @@ Use sounds you have the rights to (your own, or CC0 / royalty-free packs). Edits
 **8. Optional: a speech model for local word timing** — download a whisper.cpp model (e.g. `ggml-small.en.bin`) and
 `export WHISPER_MODEL=/path/to/ggml-small.en.bin` in your shell profile.
 
-**9. Launch videos only: add the cinetic plugin** (MIT, by Leonxlnx; it brings the Remotion kit that the three `launch-video` skills build on)
+**9. Launch videos only: add the cinetic plugin** (MIT, by Leonxlnx; it brings the Remotion kit that the four `launch-video` skills build on)
 
 ```
 /plugin marketplace add Leonxlnx/cinetic
@@ -180,6 +184,7 @@ That's it. Now: `/editing-style:edit my-video.mov folio silk`, or `/editing-styl
 /editing-style:launch-video-01 "my budget app"                    # a launch video, no recording needed
 /editing-style:launch-video-02 "my budget app"                    # the same, bright: situation, then answer
 /editing-style:launch-video-03 "my budget app"                    # the same, dark and fast: a 3D button
+/editing-style:launch-video-04 "my budget app"                    # the same, as a story with a voice and film music
 ```
 
 Leave anything out and Claude asks for just that part in a dialog. When it's done you get the finished video's path
@@ -198,6 +203,7 @@ and an honest **SHIP / FIX FIRST / RE-RECORD** verdict.
 | `/editing-style:launch-video-01 <app or website>` | a 16:9 launch video made from its screenshots, one point of light from start to logo |
 | `/editing-style:launch-video-02 <app or website>` | a 16:9 launch video in bright flat colours: three everyday situations, each answered by the app |
 | `/editing-style:launch-video-03 <app or website>` | a dark, fast 16:9 launch video around one 3D button, with charts and a photo wall |
+| `/editing-style:launch-video-04 <app or website>` | a 16:9 story film with a voice-over: how it was always done, then your app |
 | `/editing-style:reel-edit` | the editing skill itself (also loads automatically when you ask Claude to edit a reel) |
 
 (If no other plugin uses the same names, Claude Code also accepts the short forms like `/build` and `/edit`.)
@@ -285,8 +291,8 @@ videos, audio, renders, scripts and libraries out if you work inside a clone.
   overlay, `--stills` check sheets, `--face` local face), `reel_lib.py` (build helpers, `STYLES`, `assemble()`),
   `source_shot.mjs`, `local_cut.py`, `local_render.sh`, `cut_plan.py` (Edits cuts), `finish-export.sh` (loudness).
   Style builders: `skit_sync.py` (Skit), `board_build.py` (Board), `info_red.py` (Series), `tale.py` (Tale), `green.py` (Green).
-* `skills/launch-video-01/`, `-02/`, `-03/` — `SKILL.md` (steps, look, checks) and `example/` (the source of that style's first
-  film; its screenshots, photos, music and sounds are not included).
+* `skills/launch-video-01/`, `-02/`, `-03/`, `-04/` — `SKILL.md` (steps, look, checks) and `example/` (the source of that style's first
+  film; its screenshots, photos, footage, voice, music and sounds are not included).
 * Worked example: [docs/EXAMPLE-style-04.md](docs/EXAMPLE-style-04.md). 
 
 ## License and attribution

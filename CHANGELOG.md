@@ -3,6 +3,16 @@
 New styles land here first. Update with `claude plugin marketplace update claude-editing-style` and
 `claude plugin update editing-style@claude-editing-style`, then run `/editing-style:update` in your project.
 
+## 1.11.0 — 2026-12-24
+- **New skill: Launch video 04, Written down** · `/editing-style:launch-video-04` — a story film with a voice-over: how people
+  always did it (old notes, coins, a clay tablet, archive film on ruled paper), faster and faster footage, silence, then your
+  app on the big hit of a film score, with real screens and people with glass notes over them.
+- It has the steps, the checks, a 16-frame preview, the full source of its first film (Saifuu), and scripts to cut and grade
+  the footage, record a computer-made voice on your own machine and mix everything. Footage, pictures, screenshots, voice files,
+  music and sounds are not included. Made from one finished film; not tried on a second app yet.
+- Lessons in it: open every stock clip's own page, because many are not free for ads; check a track's title, not only its shape.
+- **Launch videos 01 to 03** now point to 04 too.
+
 ## 1.10.0 — 2026-12-24
 - **New skill: Launch video 02, Moments** · `/editing-style:launch-video-02` — bright flat grounds, a short everyday situation
   alone, then one piece of your real app grows into the phone and a loose line carries the result to the right. Three
