@@ -3,6 +3,17 @@
 New styles land here first. Update with `claude plugin marketplace update claude-editing-style` and
 `claude plugin update editing-style@claude-editing-style`, then run `/editing-style:update` in your project.
 
+## 1.10.0 — 2026-12-24
+- **New skill: Launch video 02, Moments** · `/editing-style:launch-video-02` — bright flat grounds, a short everyday situation
+  alone, then one piece of your real app grows into the phone and a loose line carries the result to the right. Three
+  times, cut on the bars of hard music.
+- **New skill: Launch video 03, One press** · `/editing-style:launch-video-03` — 14 steps in 26 seconds around one 3D button: rim
+  light, close-up, two charts, flash cuts, count-ups, dashboard, light trails, a photo wall, end cards. Its hits and risers
+  are made in code.
+- Both have the steps, the checks, a 16-frame preview and the full source of their first film (Saifuu). Screenshots, photos,
+  music and sounds are not included. Each is made from one finished film; not tried on a second app yet.
+- **Launch video 01** now says how the three differ, and asks which one when you name no style.
+
 ## 1.9.0 — 2026-12-24
 - **New skill: Launch video 01** · `/editing-style:launch-video-01` — a 16:9 launch video for an app or website, made from real
   screenshots. One point of light starts as the dot of a question, presses every button, draws every chart, carries every

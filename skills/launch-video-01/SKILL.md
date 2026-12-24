@@ -1,12 +1,16 @@
 ---
 name: launch-video-01
-description: Makes a 16:9 launch video for any app or website in the style of the Saifuu launch film - one point of light starts as the dot of a question, then travels through every feature (taps, charts, search, themes, files, widgets), with real app screenshots on a 3D phone, smooth motion graphics, music, and an ending where the point becomes the moon and then the logo. Use it whenever the user says "launch video", "launch video 01", "/launch-video-01", "video like Saifuu", "one point video", "promo or marketing video for my app", or gives an app and wants its features shown with smooth motion graphics. Not for face-cam reels or voiceover edits; those use reel-edit.
+description: Makes a 16:9 launch video for any app or website in the style of the Saifuu launch film - one point of light starts as the dot of a question, then travels through every feature (taps, charts, search, themes, files, widgets), with real app screenshots on a 3D phone, smooth motion graphics, music, and an ending where the point becomes the moon and then the logo. Use it whenever the user says "launch video", "launch video 01", "/launch-video-01", "video like Saifuu", "one point video", "promo or marketing video for my app", or gives an app and wants its features shown with smooth motion graphics. For bright flat colours and everyday situations use launch-video-02; for a dark 3D button with fast cuts use launch-video-03. Not for face-cam reels or voiceover edits; those use reel-edit.
 ---
 
 # launch-video-01
 
 One point of light, first frame to last. It is never replaced and never cut away: it presses every button, draws every
 chart and carries every change of scene. That is what makes the film feel like one move.
+
+**Three launch styles.** 01 (this one) is one glowing point, smooth, no hard cuts. `launch-video-02` is bright and flat: a
+situation, then the answer. `launch-video-03` is dark, 3D and fast. If the user asks for a launch video and names no style, show
+the three in one line each and ask which one.
 
 - `preview.png`: the approved film as 16 frames. Look at it first.
 - `example/main/`: the full source of that film (Remotion, React). It is a finished example, not a generic template:
