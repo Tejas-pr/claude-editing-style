@@ -3,6 +3,14 @@
 New styles land here first. Update with `claude plugin marketplace update claude-editing-style` and
 `claude plugin update editing-style@claude-editing-style`, then run `/editing-style:update` in your project.
 
+## 1.9.0 — 2026-12-24
+- **New skill: Launch video 01** · `/editing-style:launch-video-01` — a 16:9 launch video for an app or website, made from real
+  screenshots. One point of light starts as the dot of a question, presses every button, draws every chart, carries every
+  change of scene, then becomes the moon and the logo. No recording or voice needed.
+- It has the steps, the shape of the film, the look, the checks, a 16-frame preview, and the full source of the first film
+  (the Saifuu app) as a worked example. Screenshots, music and sounds are not included.
+- Needs the [cinetic](https://github.com/Leonxlnx/cinetic) plugin for its Remotion kit. Made from one finished film; not tried on a second app yet.
+
 ## 1.8.0 — 2026-12-22
 - **New style: Green (style-12)** · `/editing-style:green` — a green-screen take becomes one connected scene instead of
   slides. Your own reels and screenshots play on the green behind you, the title sits on a white label above your head, a

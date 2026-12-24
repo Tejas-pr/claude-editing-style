@@ -24,6 +24,7 @@ map.json
 PLAN*.json
 CREDITS.md
 !skills/reel-edit/library-seed/**
+!skills/launch-video-01/example/CREDITS.md
 # tooling
 __pycache__/
 *.pyc

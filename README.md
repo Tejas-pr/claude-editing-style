@@ -58,6 +58,10 @@ styles**, **caption styles** and **script styles** for Reels / Shorts / TikTok, 
 Each style has its own command: **`/editing-style:duet`**, **`/editing-style:ink`**, **`/editing-style:glow`**,
 **`/editing-style:folio`**, **`/editing-style:echo`**, **`/editing-style:skit`**, **`/editing-style:board`**, **`/editing-style:series`**, **`/editing-style:tale`**, **`/editing-style:tips`**, **`/editing-style:green`** (followed by your video path) — or pick in the `/editing-style:edit` dialog.
 
+**Launch videos (16:9)** have their own skill: **`/editing-style:launch-video-01`** makes a film for your app or website
+from real screenshots. One point of light travels through every feature and ends as your logo. No recording needed. It uses the
+[cinetic](https://github.com/Leonxlnx/cinetic) plugin ([preview](skills/launch-video-01/preview.png), [skill](skills/launch-video-01/SKILL.md)).
+
 Caption styles: **Velvet** (`cap-01`, serif on a dark band) · **Volt** (`cap-02`, bold outlined caps) · **Silk**
 (`cap-03`, Poppins + serif-italic keyword) · **Heritage** (`cap-04`, classic bold italic) · **Marker** (`cap-05`,
 subtitle line with a yellow keyword box) · **Plain** (`cap-06`, big white short captions, no outline) — [preview](skills/reel-edit/styles/captions.png).
@@ -168,6 +172,7 @@ and an honest **SHIP / FIX FIRST / RE-RECORD** verdict.
 | `/editing-style:edit <video> [style] [captions] [script] [edits\|local] [notes]` | one-line edit; only missing choices are asked |
 | `/editing-style:update` | pull new built-in styles into your library (after updating the plugin) |
 | `/editing-style:duet` · `:ink` · `:glow` · `:folio` · `:echo` · `:skit` · `:board` · `:series` · `:tale` · `:tips` · `:green` `<video>` | the same edit with that style already chosen |
+| `/editing-style:launch-video-01 <app or website>` | a 16:9 launch video made from its screenshots, one point of light from start to logo |
 | `/editing-style:reel-edit` | the skill itself (also loads automatically when you ask Claude to edit a reel) |
 
 (If no other plugin uses the same names, Claude Code also accepts the short forms like `/build` and `/edit`.)
