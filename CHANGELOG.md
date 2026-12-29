@@ -3,6 +3,14 @@
 New styles land here first. Update with `claude plugin marketplace update claude-editing-style` and
 `claude plugin update editing-style@claude-editing-style`, then run `/editing-style:update` in your project.
 
+## 1.13.0 — 2026-12-29
+- **New skill: Launch video 06, Flow** · `/editing-style:launch-video-06` — soft light colours flow behind huge words, a question is
+  typed, the logo comes with the first drums, then the real app stands tilted in 3D, page after page, with coins, a wall of phones,
+  a glass lens and a rolling list of features. Almost no cuts, and every scene on a bar of one song.
+- It has the steps, the checks, a 16-frame preview, the source of its first film (Saifuu) and the beat table of its song. Screens, logo,
+  sounds and the song are not included: bring a song you may use. Made from one finished film; not tried on a second app yet.
+- **01 to 05** and [docs/LAUNCH-VIDEOS.md](docs/LAUNCH-VIDEOS.md) now point to 06 too.
+
 ## 1.12.0 — 2026-12-29
 - **New skill: Launch video 05, Mascot tour** · `/editing-style:launch-video-05` — the app's own character wakes up, walks through one
   day and falls asleep. At each stop one feature opens on a real phone, a card comes out of its screen, and he reacts with a mood.
