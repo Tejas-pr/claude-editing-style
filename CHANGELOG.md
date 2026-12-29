@@ -3,6 +3,15 @@
 New styles land here first. Update with `claude plugin marketplace update claude-editing-style` and
 `claude plugin update editing-style@claude-editing-style`, then run `/editing-style:update` in your project.
 
+## 1.12.0 — 2026-12-29
+- **New skill: Launch video 05, Mascot tour** · `/editing-style:launch-video-05` — the app's own character wakes up, walks through one
+  day and falls asleep. At each stop one feature opens on a real phone, a card comes out of its screen, and he reacts with a mood.
+- It has the steps, the checks, a 16-frame preview, the source of its first film (Saifuu) with a plain stand-in character, and
+  `looks.mjs`, which makes a sheet of chosen moments in seconds. The real mascot, screens, music and sounds are not
+  included. Made from one finished film; not tried on a second app yet.
+- **New: [docs/LAUNCH-VIDEOS.md](docs/LAUNCH-VIDEOS.md)** — all launch films by number, how they are made, commands, songs, lessons.
+- **Launch video 01** was used for a second film, with an Android phone in front. **01 to 04** now point to 05 too.
+
 ## 1.11.0 — 2026-12-24
 - **New skill: Launch video 04, Written down** · `/editing-style:launch-video-04` — a story film with a voice-over: how people
   always did it (old notes, coins, a clay tablet, archive film on ruled paper), faster and faster footage, silence, then your
